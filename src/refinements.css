@@ -173,6 +173,7 @@
 
 .project-visual-kci-microfinance { background: radial-gradient(circle at 52% 70%, #44615d, #18313a 58%, #10232c); }
 .project-visual-warupinduka { background: radial-gradient(circle at 52% 70%, #3b5663, #1a2e3b 58%, #11232f); }
+.project-visual-english-ai { background: radial-gradient(circle at 52% 70%, #5b5682, #2b3151 58%, #161f38); }
 .project-visual-portfolio { background: radial-gradient(circle at 52% 70%, #2a5974, #122d3d 58%, #0b202c); }
 
 .project-visual-top,
@@ -218,6 +219,7 @@
 .project-links-visible a { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
 .project-visual-kci-microfinance .project-symbol { color: #f4e6b3; border-color: #9d9a78; background: #3b4441; }
 .project-visual-warupinduka .project-symbol { color: #b7dcef; border-color: #7397a4; background: #2c4552; }
+.project-visual-english-ai .project-symbol { color: #e1d7ff; border-color: #8f83c2; background: #39355f; }
 .project-visual-portfolio .project-symbol { color: #a8d9f7; border-color: #74a1b6; background: #1d4357; }
 
 .contact-action { min-width: 0; }

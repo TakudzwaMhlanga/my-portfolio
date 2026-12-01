@@ -10,7 +10,7 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true">{diagonal ? '↗' : '→'}</span>
 }
 
-type IconName = 'mail' | 'phone' | 'message' | 'user' | 'github' | 'linkedin' | 'chart' | 'wallet' | 'building' | 'code'
+type IconName = 'mail' | 'phone' | 'message' | 'user' | 'github' | 'linkedin' | 'chart' | 'wallet' | 'building' | 'book' | 'code'
 
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const common = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true as const }
@@ -24,6 +24,7 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
     chart: <><path d="M4 19h16M6 15l4-5 3 2 5-7" /><path d="M15 5h3v3" /></>,
     wallet: <><rect x="3" y="6" width="18" height="14" rx="2" /><path d="M3 9h18M7 6V4h11M16 14h2" /></>,
     building: <><path d="M4 21V8l8-5 8 5v13M4 21h16M9 21v-6h6v6M8 10h1M12 10h1M16 10h1" /></>,
+    book: <><path d="M12 5c-2.8-1.7-5.9-1.8-9-1v14c3.1-.8 6.2-.7 9 1 2.8-1.7 5.9-1.8 9-1V4c-3.1-.8-6.2-.7-9 1Z" /><path d="M12 5v14M6 8c1.1-.1 2.1 0 3 .3M15 8.3c.9-.3 1.9-.4 3-.3" /></>,
     code: <><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></>,
   }
   return <svg {...common}>{paths[name]}</svg>
@@ -102,7 +103,7 @@ function About() {
 }
 
 function ProjectVisual({ project }: { project: Project }) {
-  const icon: IconName = project.id === 'microfinance' ? 'chart' : project.id === 'kci-microfinance' ? 'wallet' : project.id === 'warupinduka' ? 'building' : 'code'
+  const icon: IconName = project.id === 'microfinance' ? 'chart' : project.id === 'kci-microfinance' ? 'wallet' : project.id === 'warupinduka' ? 'building' : project.id === 'english-ai' ? 'book' : 'code'
   return <div className={`project-visual project-visual-${project.id}`} aria-hidden="true">
     <div className="project-visual-top"><span>CASPERCODE / SELECTED WORK</span><span>{project.number}</span></div>
     <div className="project-symbol"><Icon name={icon} size={68} /></div>
@@ -118,7 +119,7 @@ function ProjectCard({ project }: { project: Project }) {
       {project.accessNote && <p className="project-access-note">{project.accessNote}</p>}
       {(project.demoUrl || project.sourceUrl) && <div className="project-links project-links-visible">{project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">Visit live site <Arrow diagonal /></a>}{project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer">Source code <Arrow diagonal /></a>}</div>}
       <details className="case-study"><summary>Explore case study <span className="expand-symbol" aria-hidden="true">+</span></summary>
-        <div className="case-study-content"><div><h4>Problem</h4><p>{project.problem}</p></div><div><h4>{project.status === 'Built' ? 'Solution' : 'Proposed solution'}</h4><p>{project.solution}</p></div><div><h4>My role</h4><p>{project.role}</p></div><div><h4>{project.status === 'Built' ? 'Technology' : 'Planned technology'}</h4><ul>{project.technologies.map(item => <li key={item}>{item}</li>)}</ul></div><div><h4>Key features</h4><ul>{project.features.map(item => <li key={item}>{item}</li>)}</ul></div></div>
+        <div className="case-study-content"><div><h4>Problem</h4><p>{project.problem}</p></div><div><h4>{project.status === 'Concept' ? 'Proposed solution' : 'Solution'}</h4><p>{project.solution}</p></div><div><h4>My role</h4><p>{project.role}</p></div><div><h4>{project.status === 'Concept' ? 'Planned technology' : 'Technology'}</h4><ul>{project.technologies.map(item => <li key={item}>{item}</li>)}</ul></div><div><h4>Key features</h4><ul>{project.features.map(item => <li key={item}>{item}</li>)}</ul></div></div>
       </details>
     </div>
   </article>
