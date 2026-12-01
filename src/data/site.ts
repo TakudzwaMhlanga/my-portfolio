@@ -86,10 +86,10 @@ export const projects: Project[] = [
   {
     id: 'english-ai',
     number: '04',
-    title: 'English AI Learning Platform',
+    title: 'English AI — AI-Assisted Learning Platform for English',
     eyebrow: 'Education / language learning',
     status: 'Live',
-    summary: 'An English practice platform with grammar lessons, AI-assisted conversations and writing feedback.',
+    summary: 'An AI-assisted learning platform for English with grammar lessons, conversation practice and writing feedback.',
     problem: 'Learners need a clear place to practise grammar and everyday English, understand corrections and keep track of their progress.',
     solution: 'Built a web app that combines reviewed grammar lessons and exercises with AI-assisted conversations, writing suggestions and saved learning progress.',
     role: 'Web application design and development.',
